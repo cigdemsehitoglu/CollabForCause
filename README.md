@@ -138,7 +138,8 @@ npm install
 
 # Set up environment variables
 cp .env.example .env
-# Add your MongoDB connection string and other configurations to .env
+# Generate a strong JWT secret, then set JWT_SECRET and MONGO_URI in .env
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 # Start development server
 npm run dev
@@ -180,3 +181,7 @@ The project uses a monorepo structure with separate frontend and backend directo
 We're excited to build CollabForCause and make a meaningful impact in the nonprofit sector by connecting skilled volunteers with organizations that need their help. Our platform aims to revolutionize how nonprofits and volunteers collaborate in the digital age.
 
 --- 
+
+### Socket.IO chat authentication
+
+Socket.IO clients must connect with the JWT returned by the login/register endpoints using the `auth: { token: accessToken }` option. Only a project owner or a volunteer who has claimed a task or submitted a contribution for that project can join its chat. After joining, send `{ project, content }`; the server derives the sender from the authenticated connection and stores the message. The backend requires `JWT_SECRET` to be set before it starts.
